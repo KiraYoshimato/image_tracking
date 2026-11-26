@@ -1,0 +1,7 @@
+# Configuration portable du checkpoint RT-DETRv2-L entraîné sur une classe.
+__include__:
+  - RT-DETR/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_r50vd_6x_coco.yml
+num_classes: 1
+remap_mscoco_category: false
+PResNet:
+  pretrained: false

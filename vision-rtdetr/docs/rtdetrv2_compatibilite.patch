@@ -1,0 +1,63 @@
+diff --git a/rtdetrv2_pytorch/src/core/yaml_utils.py b/rtdetrv2_pytorch/src/core/yaml_utils.py
+index d5732c3..d6d992d 100644
+--- a/rtdetrv2_pytorch/src/core/yaml_utils.py
++++ b/rtdetrv2_pytorch/src/core/yaml_utils.py
+@@ -25,7 +25,7 @@ def load_config(file_path, cfg=dict()):
+     _, ext = os.path.splitext(file_path)
+     assert ext in ['.yml', '.yaml'], "only support yaml files"
+ 
+-    with open(file_path) as f:
++    with open(file_path, encoding='utf-8') as f:
+         file_cfg = yaml.load(f, Loader=yaml.Loader)
+         if file_cfg is None:
+             return {}
+@@ -39,7 +39,7 @@ def load_config(file_path, cfg=dict()):
+             if not base_yaml.startswith('/'):
+                 base_yaml = os.path.join(os.path.dirname(file_path), base_yaml)
+ 
+-            with open(base_yaml) as f:
++            with open(base_yaml, encoding='utf-8') as f:
+                 base_cfg = load_config(base_yaml, cfg)
+                 merge_dict(cfg, base_cfg)
+ 
+diff --git a/rtdetrv2_pytorch/src/solver/_solver.py b/rtdetrv2_pytorch/src/solver/_solver.py
+index 51e9bef..501a636 100644
+--- a/rtdetrv2_pytorch/src/solver/_solver.py
++++ b/rtdetrv2_pytorch/src/solver/_solver.py
+@@ -141,7 +141,8 @@ class BaseSolver(object):
+         if path.startswith('http'):
+             state = torch.hub.load_state_dict_from_url(path, map_location='cpu')
+         else:
+-            state = torch.load(path, map_location='cpu')
++            # Project checkpoints include optimizer/NumPy state; use trusted local files only.
++            state = torch.load(path, map_location='cpu', weights_only=False)
+ 
+         self.load_state_dict(state)
+ 
+@@ -152,7 +153,8 @@ class BaseSolver(object):
+         if path.startswith('http'):
+             state = torch.hub.load_state_dict_from_url(path, map_location='cpu')
+         else:
+-            state = torch.load(path, map_location='cpu')
++            # Official pretrained weights or checkpoints produced by this project only.
++            state = torch.load(path, map_location='cpu', weights_only=False)
+ 
+         module = dist_utils.de_parallel(self.model)
+         
+diff --git a/rtdetrv2_pytorch/src/solver/det_engine.py b/rtdetrv2_pytorch/src/solver/det_engine.py
+index 441ef39..b8e4145 100644
+--- a/rtdetrv2_pytorch/src/solver/det_engine.py
++++ b/rtdetrv2_pytorch/src/solver/det_engine.py
+@@ -42,10 +42,10 @@ def train_one_epoch(model: torch.nn.Module, criterion: torch.nn.Module,
+         metas = dict(epoch=epoch, step=i, global_step=global_step)
+ 
+         if scaler is not None:
+-            with torch.autocast(device_type=str(device), cache_enabled=True):
++            with torch.autocast(device_type=device.type, cache_enabled=True):
+                 outputs = model(samples, targets=targets)
+             
+-            with torch.autocast(device_type=str(device), enabled=False):
++            with torch.autocast(device_type=device.type, enabled=False):
+                 loss_dict = criterion(outputs, targets, **metas)
+ 
+             loss = sum(loss_dict.values())
