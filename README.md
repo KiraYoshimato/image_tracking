@@ -25,7 +25,10 @@ image_tracking/
 │   ├── traitementImage.py             #   sharpening + CLAHE applied to one image
 │   └── sample_frame.jpg               #   example frame used by the script
 ├── 2_detection_yolo/                  # Stage 2: YOLOv8n detector
-│   └── YoloFinal.ipynb                #   training and test evaluation (Google Colab)
+│   ├── YoloFinal.ipynb                #   training and test evaluation (Google Colab)
+│   ├── data.yaml                      #   dataset configuration
+│   ├── weights/best.pt                #   selected model (raw images, 50 epochs, 6.5 MB)
+│   └── runs/<filter>_<epochs>/        #   args.yaml and results.csv of the 15 training runs
 ├── 3_detection_tracking_rtdetr/       # Stages 2 and 3: RT-DETRv2-L detector and the two trackers
 │   ├── Projet_Vision_RTDETRv2.ipynb   #   training, filter comparison, predictions
 │   ├── notebooks/                     #   tracking notebook, preprocessing exploration
@@ -122,7 +125,20 @@ The dataset contains **985 annotated images** of a single class (`bee`): 789 for
    model.val(data="/content/dataset/images_median/data.yaml", split="test")            # mAP@50 and mAP@50-95
    ```
 
-**Results location.** Training runs are copied from `/content/runs/detect/` to `Projet_vision/ModeleEntraine/<run>/` (`weights/best.pt`, `weights/last.pt`, `results.png`, `results.csv`), and test evaluations to `Projet_vision/ResultatsTest/<run>/` (precision, recall, F1 and PR curves, confusion matrices, annotated predictions).
+**Evaluate the selected model without retraining.** [`weights/best.pt`](2_detection_yolo/weights/best.pt) is the model kept for the comparison (raw images, 50 epochs). With the raw dataset unzipped as in step 1 (`images.zip`):
+
+```python
+from ultralytics import YOLO
+
+model = YOLO("2_detection_yolo/weights/best.pt")
+model.val(data="2_detection_yolo/data.yaml", split="test", conf=0.5)
+```
+
+[`data.yaml`](2_detection_yolo/data.yaml) points to `/content/dataset/images` (Colab); change `path` to use a filtered variant or a local folder.
+
+**Training runs.** [`runs/`](2_detection_yolo/runs/) contains, for each of the 15 runs (5 image variants × 10, 30 and 50 epochs), the exact training settings (`args.yaml`) and the losses and validation metrics of every epoch (`results.csv`). Folder names are `<filter>_<epochs>`, with `raw`, `clahe`, `median`, `sharpening` and `sharpening_clahe`.
+
+**Results location.** Training runs are copied from `/content/runs/detect/` to `Projet_vision/ModeleEntraine/<run>/` (all weights, `results.png`, `results.csv`), and test evaluations to `Projet_vision/ResultatsTest/<run>/` (precision, recall, F1 and PR curves, confusion matrices, annotated predictions).
 
 ---
 

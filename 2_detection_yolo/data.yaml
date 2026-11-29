@@ -1,0 +1,12 @@
+# YOLOv8n dataset configuration (single class: bee).
+# Reconstructed from the training logs of YoloFinal.ipynb; the original file is inside
+# Dataset/images.zip on the team's Google Drive.
+# `path` points to the raw images; for a filtered variant, use for example
+# /content/dataset/images_median (also images_clahe, images_net, images_net_clahe).
+path: /content/dataset/images
+train: images/train   # 789 images
+val: images/val       # 98 images
+test: images/test     # 98 images
+
+names:
+  0: bee
