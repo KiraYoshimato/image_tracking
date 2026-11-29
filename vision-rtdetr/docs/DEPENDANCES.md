@@ -4,14 +4,14 @@ Les commandes suivantes se lancent dans PowerShell depuis la racine du dossier V
 
 ```powershell
 py -3.14 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r ..\requirements.txt
 
 git clone https://github.com/lyuwenyu/RT-DETR.git RT-DETR
 git -C RT-DETR checkout df2a96c8c3a098567a1149bf0248da6efe6d495d
 git -C RT-DETR apply ../docs/rtdetrv2_compatibilite.patch
 ```
 
-Le fichier `requirements.txt` contient les dépendances directes du parcours RT-DETR. Il est propre à ce dossier. Pour une autre plateforme ou un poste CPU, utiliser un couple [PyTorch et torchvision compatible](https://pytorch.org/get-started/locally/) à la place des deux lignes CUDA, et adapter l’index en conséquence.
+Le fichier [`requirements.txt`](../../requirements.txt), à la racine du dépôt, regroupe les dépendances des deux parties du projet. Les parties YOLOv8n et RT-DETRv2-L sont incompatibles et demandent chacune leur propre environnement : chaque ligne du fichier est réservée à la version de Python de sa partie, donc un environnement Python 3.14 n'installe que les dépendances de RT-DETRv2-L. Pour une autre plateforme ou un poste CPU, utiliser un couple [PyTorch et torchvision compatible](https://pytorch.org/get-started/locally/) à la place des deux lignes CUDA de la partie RT-DETRv2-L, et adapter l’index en conséquence.
 
 Dans VS Code, installer les extensions Python et Jupyter et sélectionner le Python de `.venv` comme noyau. Pour l’export H.264 des vidéos, installer FFmpeg et l’ajouter au `PATH`. Sans FFmpeg, OpenCV conserve l’export MP4 en MPEG-4.
 

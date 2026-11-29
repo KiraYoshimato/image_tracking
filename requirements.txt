@@ -1,0 +1,53 @@
+# Dependencies of the whole project (YOLOv8n part and RT-DETRv2-L part)
+#
+# WARNING: the two parts are NOT compatible and cannot share one environment.
+# They use different Python versions and different versions of numpy,
+# matplotlib and pillow. Create one virtual environment per part:
+#
+#   - YOLOv8n part     -> Python 3.13 (Google Colab, Tesla T4 GPU)
+#   - RT-DETRv2-L part -> Python 3.14 (local GPU, CUDA 13.0)
+#
+# Each line below is restricted to the Python version of its part, so the same
+# command installs the right set of packages in each environment:
+#
+#   pip install -r requirements.txt
+#
+# On CPU or another platform, replace the two torch/torchvision lines of the
+# RT-DETRv2-L part with a compatible pair from https://pytorch.org/get-started/locally/
+
+--extra-index-url https://download.pytorch.org/whl/cu130
+
+# ---------------------------------------------------------------------------
+# Common to both parts
+# ---------------------------------------------------------------------------
+opencv-python==5.0.0.93
+
+# ---------------------------------------------------------------------------
+# YOLOv8n part (Python 3.13)
+# ---------------------------------------------------------------------------
+ultralytics==8.4.207 ; python_version == "3.13"
+torch==2.14.1 ; python_version == "3.13"
+torchvision==0.29.1 ; python_version == "3.13"
+numpy==2.4.6 ; python_version == "3.13"
+matplotlib==3.10.0 ; python_version == "3.13"
+pillow==11.3.0 ; python_version == "3.13"
+polars==1.35.2 ; python_version == "3.13"
+ultralytics-thop==2.2.5 ; python_version == "3.13"
+ultralytics-platform==0.1.107 ; python_version == "3.13"
+
+# ---------------------------------------------------------------------------
+# RT-DETRv2-L part (Python 3.14, PyTorch with CUDA 13.0)
+# ---------------------------------------------------------------------------
+torch==2.14.1+cu130 ; python_version == "3.14"
+torchvision==0.29.1+cu130 ; python_version == "3.14"
+numpy==2.5.4 ; python_version == "3.14"
+matplotlib==3.11.2 ; python_version == "3.14"
+pillow==12.3.0 ; python_version == "3.14"
+faster-coco-eval==1.8.0 ; python_version == "3.14"
+ipykernel==7.4.0 ; python_version == "3.14"
+ipython==9.17.1 ; python_version == "3.14"
+packaging==26.3 ; python_version == "3.14"
+PyYAML==6.0.3 ; python_version == "3.14"
+scipy==1.18.1 ; python_version == "3.14"
+sympy==1.14.0 ; python_version == "3.14"
+tensorboard==2.21.0 ; python_version == "3.14"
