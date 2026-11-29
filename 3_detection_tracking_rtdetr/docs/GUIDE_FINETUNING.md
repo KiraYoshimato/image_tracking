@@ -79,4 +79,4 @@ la VALIDATION. Le nombre de lignes d'epoques du journal indique l'avancement ree
 La configuration est lue a cote du checkpoint ; fournir `--config chemin.yml`
 pour un autre emplacement. Le seuil 0.4 est un point de depart a ajuster sur val.
 Les sorties sont les images annotees et detections.csv. Le suivi des identites
-et l’export MOT sont décrits dans le [README](../README.md).
+et l’export MOT sont décrits dans le [README](../../README.md).

@@ -2,7 +2,7 @@ import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 
-img = cv2.imread("docs/figures/sample_frame.jpg", cv2.IMREAD_GRAYSCALE)
+img = cv2.imread("sample_frame.jpg", cv2.IMREAD_GRAYSCALE)
 
 
 filtreNet=np.array([[0,-1,0],[-1, 5, -1],[0, -1, 0]])
